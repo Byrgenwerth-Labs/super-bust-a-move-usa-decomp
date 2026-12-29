@@ -1,15 +1,46 @@
-# Super Bust-A-Move decompilation (USA)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Super Bust-A-Move. USA. Its names are borrowed. With the share of its functions and code matched so far." width="100%">
+</picture>
 
-A byte-matching decompilation of **Super Bust-A-Move (USA)**, PlayStation 2, SLUS-20115. The game has no debug info. Its names, types and source files are those of the Korean release, [Super Puzzle Bobble](https://github.com/lemiur/super-puzzle-bobble-korea-decomp), which was built from the same source a little later and has all of it.
+<div align="center">
+
+*A byte-matching decompilation of Super Bust-A-Move (USA)*<br>
+*(PlayStation 2): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
+
+A byte-matching decompilation of **Super Bust-A-Move (USA)**, PlayStation 2, SLUS-20115. The game has no debug info. Its names, types and source files are those of the Korean release, [Super Puzzle Bobble](https://github.com/Byrgenwerth-Labs/super-puzzle-bobble-korea-decomp), which was built from the same source a little later and has all of it.
 
 **Progress: all 945 functions** of the game's own code compile to the original's bytes, 831,652 of 831,652. `src/` has all 209 files: 52 with functions and 157 with data only.
 
 NOTES.md says what differs from the Korean release, how the names were carried over, and what is not certain.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copies of both games. The levels and texts that stand in the code are here, because the
-source doesn't match without them. They belong to their owners. This is an unofficial project, not connected with the game's developer or publishers.
+<a id="setup"></a>
 
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put two files in `orig/`: the disc's `SLUS_201.15`, SHA-1 `eafdef0236d521c1e763f764aa8deea1fe8699b3`, and `SLKA_150.43` of the Korean *Super Puzzle Bobble Collection*, Disc 1, SHA-1 `b3a499744ef18fef7f65086d1c8e29c9f0a35ac8`.
 2. Get `ee-gcc2.9-991111-01` from [decompme/compilers](https://github.com/decompme/compilers), in a folder of its name under `~/ps2-compilers`. For another place, change "compilers" in
@@ -18,16 +49,12 @@ source doesn't match without them. They belong to their owners. This is an unoff
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## The borrowed debug info
+<a id="working-on-a-function"></a>
 
-`build/bin/borrow` writes `orig/SLUS_201.15.debug`: the American executable, unchanged, with the Korean symbol table and debug records behind it, in which every address is the one of this release. All other tools read
-that file. NOTES.md says how the addresses are found and how far they can be trusted. So a name, a type or a line that a tool shows is Korean evidence; the instructions and contents are American.
-
-- `config/borrow.csv`: addresses and sizes found by hand.
-- `config/renumbered.csv`: names whose number is another one here.
-- `config/retyped.csv`: structures that have a member less here.
-
-## Working on a function
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py initSlavePad                       # prototype, locals, original source lines and instructions with names
@@ -55,7 +82,32 @@ build/bin/rules                                         # check src/ against the
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares
 the same static variables. It must also pass the [match] rules (`rules`); until then it is MATCH-PENDING.
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->945 of 945 functions matched (100%), 831,652 of 831,652 bytes (100%).
+
+</details>
+<details>
+<summary><b>The borrowed debug info</b></summary>
+
+`build/bin/borrow` writes `orig/SLUS_201.15.debug`: the American executable, unchanged, with the Korean symbol table and debug records behind it, in which every address is the one of this release. All other tools read
+that file. NOTES.md says how the addresses are found and how far they can be trusted. So a name, a type or a line that a tool shows is Korean evidence; the instructions and contents are American.
+
+- `config/borrow.csv`: addresses and sizes found by hand.
+- `config/renumbered.csv`: names whose number is another one here.
+- `config/retyped.csv`: structures that have a member less here.
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -64,7 +116,9 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 
 The same as for the Korean release, whose NOTES.md has the test of the other releases.
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -77,15 +131,34 @@ The same as for the Korean release, whose NOTES.md has the test of the other rel
 | `notes/recorded-enums.txt` | the recorded names of the game's numbers, with the files that have them |
 | `NOTES.md`, `AGENTS.md` | what is known and open; the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 `build/bin/mutate` plants a mistake in the matching functions and compares again. A round with 944 of the functions (2026-12-24) planted 727 mistakes that compile, and 2 of them still matched: `while (2)` for `while (1)`, twice, which
 is the same code. How far the borrowed names can be trusted is another question: see NOTES.md.
 
-The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp), where the tools come from.
+The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp), where the tools come from.
 
-## Not done yet
+</details>
+<details>
+<summary><b>Not done yet</b></summary>
 
 - The game was never run for this project. What the comments say about it comes from reading the code.
 - There is no link step: functions are compared one by one, and no complete executable is built.
 - The names are Korean evidence. Where the American code differs, a name could mean something else.
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copies of both games. The levels and texts that stand in the code are here, because the
+source doesn't match without them. They belong to their owners. This is an unofficial project, not connected with the game's developer or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
