@@ -90,9 +90,11 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 
 <img src="docs/status.svg" alt="Progress map" width="780">
 
-<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`. `python tools/progress_report.py FILE` writes the same figures as an objdiff report, which [ByteMatch](https://bytematch.dev) reads.</sub>
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`. `python tools/progress_report.py FILE` writes an objdiff report for [ByteMatch](https://bytematch.dev); it counts every function, the libraries included.</sub>
 
 <!-- status:figures -->945 of 945 functions matched (100%), 831,652 of 831,652 bytes (100%).
+
+<!-- whole:figures -->With the libraries that the program contains: 945 of 1,521 functions (62.13%), 831,652 of 934,528 bytes (88.99%). [ByteMatch](https://bytematch.dev/Byrgenwerth-Labs/super-bust-a-move-usa-decomp) shows these.
 
 <!-- linked:figures -->Linked: 50 of 52 files, 794,632 of 831,652 bytes (95.55%), come out of the linker as they are in the original, with their constants and variables. [`config/linked.csv`](config/linked.csv) says why the others don't yet: a function is open, or variables stand in another order. `python tools/link.py --write` repeats it, after `tools/compare.py`. What this project doesn't have is known to the linker only by its address.
 
@@ -100,7 +102,7 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 <details>
 <summary><b>What is missing</b></summary>
 
-The map and the figures count the code that this project decompiles: 831,652 of the 951,952 bytes of code in the executable (87%). The rest isn't here:
+The map and the first line of figures count the code of `src/`: 831,652 of the 951,952 bytes of code in the executable (87%). The rest isn't here:
 
 | What | Functions | Bytes | |
 |---|---|---|---|
