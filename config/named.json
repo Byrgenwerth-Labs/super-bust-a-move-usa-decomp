@@ -442,7 +442,8 @@
       "named/shared/sony/08/libc/strlen.c",
       "named/shared/sony/08/libc/strncmp.c",
       "named/shared/sony/08/libc/strncpy.c",
-      "named/shared/sony/08/libkernl/iopreset.c"
+      "named/shared/sony/08/libkernl/iopreset.c",
+      "named/shared/sony/08/libkernl/sifrpc.c"
     ],
     "cpp": "ee-gcc2.9-991111/bin/ee-gcc",
     "cc1": "ee-gcc2.9-991111-01-dtls13010/lib/gcc-lib/ee/2.9-ee-991111-01/cc1",
